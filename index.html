@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCPM XL PADEL FUN GAMES - 16 April 2026</title>
+  <style>
+    :root {
+      --bg: #f4f8ff;
+      --panel: rgba(255,255,255,0.78);
+      --panel-strong: rgba(255,255,255,0.92);
+      --border: #cfe0ff;
+      --text: #153a6b;
+      --muted: #6887b3;
+      --blue: #4da3ff;
+      --blue-strong: #1d70e6;
+      --blue-soft: #e9f3ff;
+      --shadow: 0 14px 40px rgba(30, 96, 196, 0.10);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, #ffffff 0%, #eef5ff 38%, #e6f0ff 100%);
+    }
+
+    .page {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    .hero {
+      position: relative;
+      padding: 36px 36px 34px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(244,248,255,0.96), rgba(237,245,255,0.88));
+      border-radius: 34px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(101,169,255,.18), rgba(101,169,255,.05));
+    }
+
+    .hero::before {
+      width: 180px; height: 180px;
+      top: -60px; right: -45px;
+    }
+    .hero::after {
+      width: 120px; height: 120px;
+      bottom: -32px; left: 48%;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      background: rgba(230, 240, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-weight: 700;
+      color: var(--blue-strong);
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 66px);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      max-width: 1080px;
+    }
+
+    .hero p {
+      max-width: 980px;
+      margin: 16px 0 26px;
+      color: var(--muted);
+      font-size: clamp(16px, 1.6vw, 20px);
+      line-height: 1.6;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .stat-card {
+      background: var(--panel-strong);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px 20px 18px;
+      box-shadow: 0 10px 24px rgba(29,112,230,.06);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .stat-value {
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 800;
+      color: var(--blue-strong);
+      letter-spacing: -0.03em;
+    }
+
+    .controls {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr auto auto;
+      gap: 16px;
+    }
+
+    .input, .select, .btn {
+      height: 64px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background: var(--panel-strong);
+      padding: 0 22px;
+      font-size: 18px;
+      color: var(--text);
+      box-shadow: 0 8px 22px rgba(30,96,196,0.05);
+    }
+
+    .input::placeholder { color: #8da8ce; }
+
+    .btn {
+      cursor: pointer;
+      font-weight: 800;
+      background: linear-gradient(180deg, #2e86f1, #1f6fdd);
+      color: white;
+      border: none;
+      min-width: 190px;
+      transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+    }
+    .btn.secondary {
+      background: var(--panel-strong);
+      color: var(--blue-strong);
+      border: 1px solid var(--border);
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(29,112,230,.18); }
+
+    .section-title {
+      margin: 34px 0 8px;
+      font-size: clamp(28px, 3vw, 44px);
+      letter-spacing: -0.03em;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin: 0 0 18px;
+      font-size: 18px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border-radius: 999px;
+      padding: 10px 16px;
+      background: rgba(230,240,255,.95);
+      border: 1px solid var(--border);
+      color: var(--blue-strong);
+      font-weight: 700;
+    }
+
+    .performers {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .performer-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 208px;
+      padding: 22px;
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(246,250,255,0.92));
+      box-shadow: 0 10px 28px rgba(30,96,196,.07);
+    }
+
+    .performer-card::after {
+      content: "";
+      position: absolute;
+      width: 140px; height: 140px;
+      right: -28px; bottom: -38px;
+      border-radius: 50%;
+      background: rgba(141, 184, 255, 0.16);
+    }
+
+    .rank-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      background: rgba(199,221,255,.65);
+      color: var(--blue-strong);
+      margin-bottom: 18px;
+    }
+
+    .performer-name {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 4px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .performer-court {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .performer-meta {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(246,250,255,.92));
+      box-shadow: 0 10px 28px rgba(30,96,196,.07);
+      overflow: hidden;
+    }
+
+    .card-head {
+      padding: 20px 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+
+    .card .sub {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 16px;
+    }
+
+    .leaderboard-wrap {
+      padding: 18px 18px 22px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 10px;
+      min-width: 780px;
+    }
+
+    thead th {
+      text-align: left;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0 12px 6px;
+    }
+
+    tbody tr {
+      background: rgba(235,244,255,.68);
+      border: 1px solid var(--border);
+    }
+
+    tbody td {
+      padding: 15px 12px;
+      font-size: 15px;
+      border-top: 1px solid #d7e7ff;
+      border-bottom: 1px solid #d7e7ff;
+    }
+
+    tbody td:first-child {
+      border-left: 1px solid #d7e7ff;
+      border-top-left-radius: 16px;
+      border-bottom-left-radius: 16px;
+    }
+
+    tbody td:last-child {
+      border-right: 1px solid #d7e7ff;
+      border-top-right-radius: 16px;
+      border-bottom-right-radius: 16px;
+    }
+
+    .team-name {
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .team-players {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tiny-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-weight: 800;
+      cursor: pointer;
+      color: white;
+      background: linear-gradient(180deg, #4aa0ff, #1d70e6);
+      box-shadow: 0 8px 18px rgba(29,112,230,.16);
+    }
+
+    .tiny-btn.ghost {
+      background: #e8f2ff;
+      color: var(--blue-strong);
+      box-shadow: none;
+    }
+
+    .court-tabs {
+      display: flex;
+      gap: 10px;
+      padding: 18px 20px 0;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      border: 1px solid var(--border);
+      background: rgba(232,242,255,.8);
+      color: var(--blue-strong);
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: linear-gradient(180deg, #4aa0ff, #1d70e6);
+      color: white;
+      border-color: transparent;
+    }
+
+    .matches-list {
+      padding: 18px 18px 22px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .match-card {
+      border: 1px solid var(--border);
+      background: rgba(239,246,255,.9);
+      border-radius: 20px;
+      padding: 16px;
+    }
+
+    .match-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .match-no {
+      font-size: 13px;
+      letter-spacing: .12em;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    .match-court {
+      border-radius: 999px;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--blue-strong);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .versus {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .vs-team {
+      border-radius: 16px;
+      background: white;
+      border: 1px solid var(--border);
+      padding: 14px;
+      font-weight: 800;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .vs-badge {
+      font-weight: 900;
+      color: var(--blue-strong);
+      letter-spacing: 0.14em;
+      font-size: 14px;
+    }
+
+    .match-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .empty {
+      padding: 24px;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    @media (max-width: 1180px) {
+      .grid { grid-template-columns: 1fr; }
+      .performers { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .controls { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .page { padding: 16px; }
+      .hero { padding: 22px; border-radius: 24px; }
+      .stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .controls { grid-template-columns: 1fr; }
+      .input, .select, .btn { height: 56px; font-size: 16px; }
+      .versus { grid-template-columns: 1fr; }
+      .vs-badge { text-align: center; }
+      .card h3 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <div class="pill">🎾 PCPM XL COMMUNITY MATCH DAY</div>
+      <h1>PCPM XL PADEL FUN GAMES - 16 April 2026</h1>
+      <p>
+        Interactive leaderboard website for 3 courts. Track team points live, sort standings automatically,
+        update wins and losses in one tap, and manage 10 internal matches for each court in a clean light-blue scoreboard layout.
+      </p>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-label">Total Courts</div>
+          <div class="stat-value">3</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Players</div>
+          <div class="stat-value">30</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Scoring</div>
+          <div class="stat-value">+3 / +0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Mode</div>
+          <div class="stat-value">Team Board</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <input id="searchInput" class="input" type="text" placeholder="Search team or player name..." />
+      <select id="courtFilter" class="select">
+        <option value="All Courts">All Courts</option>
+        <option value="Court 1">Court 1</option>
+        <option value="Court 2">Court 2</option>
+        <option value="Court 3">Court 3</option>
+      </select>
+      <button class="btn secondary" id="demoBtn">Load Demo Scores</button>
+      <button class="btn" id="resetBtn">Reset All Scores</button>
+    </section>
+
+    <div class="topbar">
+      <div>
+        <h2 class="section-title">Top Performers</h2>
+        <p class="section-subtitle">Automatically updates based on points, wins, and win rate.</p>
+      </div>
+      <div class="legend">
+        <div class="chip">Win = 3 pts</div>
+        <div class="chip">Loss = 0 pts</div>
+      </div>
+    </div>
+
+    <section id="performers" class="performers"></section>
+
+    <section class="grid">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Team Leaderboard</h3>
+            <div class="sub">Scoring is recorded per team, not per individual player.</div>
+          </div>
+        </div>
+        <div class="leaderboard-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Team</th>
+                <th>Court</th>
+                <th>Points</th>
+                <th>Wins</th>
+                <th>Losses</th>
+                <th>Played</th>
+                <th>Win Rate</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Match Schedule</h3>
+            <div class="sub">10 matches per court. Each match uses court-internal teams only.</div>
+          </div>
+        </div>
+        <div class="court-tabs" id="courtTabs"></div>
+        <div class="matches-list" id="matchesList"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const baseTeams = [{"id": 1, "court": "Court 1", "name": "Nia & Andija", "player1": "Nia", "player2": "Andija", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 2, "court": "Court 1", "name": "Tiara & Muna", "player1": "Tiara", "player2": "Muna", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 3, "court": "Court 1", "name": "Ten & Albert", "player1": "Ten", "player2": "Albert", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 4, "court": "Court 1", "name": "Vincent & Ramy", "player1": "Vincent", "player2": "Ramy", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 5, "court": "Court 1", "name": "Jopan & Mas Rega", "player1": "Jopan", "player2": "Mas Rega", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 6, "court": "Court 1", "name": "Nia & Tiara", "player1": "Nia", "player2": "Tiara", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 7, "court": "Court 1", "name": "Andija & Muna", "player1": "Andija", "player2": "Muna", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 8, "court": "Court 1", "name": "Ten & Vincent", "player1": "Ten", "player2": "Vincent", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 9, "court": "Court 1", "name": "Albert & Ramy", "player1": "Albert", "player2": "Ramy", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 10, "court": "Court 1", "name": "Jopan & Nia", "player1": "Jopan", "player2": "Nia", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 11, "court": "Court 1", "name": "Mas Rega & Tiara", "player1": "Mas Rega", "player2": "Tiara", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 12, "court": "Court 1", "name": "Andija & Vincent", "player1": "Andija", "player2": "Vincent", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 13, "court": "Court 1", "name": "Muna & Ten", "player1": "Muna", "player2": "Ten", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 14, "court": "Court 1", "name": "Albert & Jopan", "player1": "Albert", "player2": "Jopan", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 15, "court": "Court 1", "name": "Ramy & Mas Rega", "player1": "Ramy", "player2": "Mas Rega", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 16, "court": "Court 1", "name": "Tiara & Vincent", "player1": "Tiara", "player2": "Vincent", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 17, "court": "Court 1", "name": "Muna & Ramy", "player1": "Muna", "player2": "Ramy", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 18, "court": "Court 1", "name": "Ten & Jopan", "player1": "Ten", "player2": "Jopan", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 19, "court": "Court 1", "name": "Albert & Mas Rega", "player1": "Albert", "player2": "Mas Rega", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 20, "court": "Court 2", "name": "Marsya & Ami", "player1": "Marsya", "player2": "Ami", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 21, "court": "Court 2", "name": "Mei & Alaia", "player1": "Mei", "player2": "Alaia", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 22, "court": "Court 2", "name": "Pinky & Prims", "player1": "Pinky", "player2": "Prims", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 23, "court": "Court 2", "name": "Aidan & Moreno", "player1": "Aidan", "player2": "Moreno", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 24, "court": "Court 2", "name": "Bagas & Nabiel", "player1": "Bagas", "player2": "Nabiel", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 25, "court": "Court 2", "name": "Marsya & Mei", "player1": "Marsya", "player2": "Mei", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 26, "court": "Court 2", "name": "Ami & Alaia", "player1": "Ami", "player2": "Alaia", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 27, "court": "Court 2", "name": "Pinky & Aidan", "player1": "Pinky", "player2": "Aidan", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 28, "court": "Court 2", "name": "Prims & Moreno", "player1": "Prims", "player2": "Moreno", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 29, "court": "Court 2", "name": "Bagas & Marsya", "player1": "Bagas", "player2": "Marsya", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 30, "court": "Court 2", "name": "Nabiel & Mei", "player1": "Nabiel", "player2": "Mei", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 31, "court": "Court 2", "name": "Ami & Pinky", "player1": "Ami", "player2": "Pinky", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 32, "court": "Court 2", "name": "Alaia & Prims", "player1": "Alaia", "player2": "Prims", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 33, "court": "Court 2", "name": "Moreno & Bagas", "player1": "Moreno", "player2": "Bagas", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 34, "court": "Court 2", "name": "Aidan & Nabiel", "player1": "Aidan", "player2": "Nabiel", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 35, "court": "Court 2", "name": "Mei & Pinky", "player1": "Mei", "player2": "Pinky", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 36, "court": "Court 2", "name": "Alaia & Moreno", "player1": "Alaia", "player2": "Moreno", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 37, "court": "Court 2", "name": "Prims & Bagas", "player1": "Prims", "player2": "Bagas", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 38, "court": "Court 3", "name": "Putri & Baariq", "player1": "Putri", "player2": "Baariq", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 39, "court": "Court 3", "name": "Laura & Sylvi", "player1": "Laura", "player2": "Sylvi", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 40, "court": "Court 3", "name": "Fira & Nopal", "player1": "Fira", "player2": "Nopal", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 41, "court": "Court 3", "name": "Haykal & Eriqo", "player1": "Haykal", "player2": "Eriqo", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 42, "court": "Court 3", "name": "Andin & Bimo", "player1": "Andin", "player2": "Bimo", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 43, "court": "Court 3", "name": "Putri & Laura", "player1": "Putri", "player2": "Laura", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 44, "court": "Court 3", "name": "Baariq & Sylvi", "player1": "Baariq", "player2": "Sylvi", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 45, "court": "Court 3", "name": "Fira & Haykal", "player1": "Fira", "player2": "Haykal", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 46, "court": "Court 3", "name": "Nopal & Eriqo", "player1": "Nopal", "player2": "Eriqo", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 47, "court": "Court 3", "name": "Andin & Putri", "player1": "Andin", "player2": "Putri", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 48, "court": "Court 3", "name": "Bimo & Laura", "player1": "Bimo", "player2": "Laura", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 49, "court": "Court 3", "name": "Baariq & Fira", "player1": "Baariq", "player2": "Fira", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 50, "court": "Court 3", "name": "Sylvi & Nopal", "player1": "Sylvi", "player2": "Nopal", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 51, "court": "Court 3", "name": "Eriqo & Andin", "player1": "Eriqo", "player2": "Andin", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 52, "court": "Court 3", "name": "Haykal & Bimo", "player1": "Haykal", "player2": "Bimo", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 53, "court": "Court 3", "name": "Laura & Fira", "player1": "Laura", "player2": "Fira", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 54, "court": "Court 3", "name": "Sylvi & Haykal", "player1": "Sylvi", "player2": "Haykal", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 55, "court": "Court 3", "name": "Nopal & Andin", "player1": "Nopal", "player2": "Andin", "points": 0, "wins": 0, "losses": 0, "played": 0}, {"id": 56, "court": "Court 3", "name": "Eriqo & Bimo", "player1": "Eriqo", "player2": "Bimo", "points": 0, "wins": 0, "losses": 0, "played": 0}];
+    const matchesByCourt = {"Court 1": [{"court": "Court 1", "matchNo": 1, "teamA": "Nia & Andija", "teamB": "Tiara & Muna"}, {"court": "Court 1", "matchNo": 2, "teamA": "Ten & Albert", "teamB": "Vincent & Ramy"}, {"court": "Court 1", "matchNo": 3, "teamA": "Jopan & Mas Rega", "teamB": "Nia & Tiara"}, {"court": "Court 1", "matchNo": 4, "teamA": "Andija & Muna", "teamB": "Ten & Vincent"}, {"court": "Court 1", "matchNo": 5, "teamA": "Albert & Ramy", "teamB": "Jopan & Nia"}, {"court": "Court 1", "matchNo": 6, "teamA": "Mas Rega & Tiara", "teamB": "Andija & Vincent"}, {"court": "Court 1", "matchNo": 7, "teamA": "Muna & Ten", "teamB": "Albert & Jopan"}, {"court": "Court 1", "matchNo": 8, "teamA": "Ramy & Mas Rega", "teamB": "Nia & Andija"}, {"court": "Court 1", "matchNo": 9, "teamA": "Tiara & Vincent", "teamB": "Muna & Ramy"}, {"court": "Court 1", "matchNo": 10, "teamA": "Ten & Jopan", "teamB": "Albert & Mas Rega"}], "Court 2": [{"court": "Court 2", "matchNo": 1, "teamA": "Marsya & Ami", "teamB": "Mei & Alaia"}, {"court": "Court 2", "matchNo": 2, "teamA": "Pinky & Prims", "teamB": "Aidan & Moreno"}, {"court": "Court 2", "matchNo": 3, "teamA": "Bagas & Nabiel", "teamB": "Marsya & Mei"}, {"court": "Court 2", "matchNo": 4, "teamA": "Ami & Alaia", "teamB": "Pinky & Aidan"}, {"court": "Court 2", "matchNo": 5, "teamA": "Prims & Moreno", "teamB": "Bagas & Marsya"}, {"court": "Court 2", "matchNo": 6, "teamA": "Nabiel & Mei", "teamB": "Ami & Pinky"}, {"court": "Court 2", "matchNo": 7, "teamA": "Alaia & Prims", "teamB": "Moreno & Bagas"}, {"court": "Court 2", "matchNo": 8, "teamA": "Aidan & Nabiel", "teamB": "Marsya & Ami"}, {"court": "Court 2", "matchNo": 9, "teamA": "Mei & Pinky", "teamB": "Alaia & Moreno"}, {"court": "Court 2", "matchNo": 10, "teamA": "Prims & Bagas", "teamB": "Aidan & Nabiel"}], "Court 3": [{"court": "Court 3", "matchNo": 1, "teamA": "Putri & Baariq", "teamB": "Laura & Sylvi"}, {"court": "Court 3", "matchNo": 2, "teamA": "Fira & Nopal", "teamB": "Haykal & Eriqo"}, {"court": "Court 3", "matchNo": 3, "teamA": "Andin & Bimo", "teamB": "Putri & Laura"}, {"court": "Court 3", "matchNo": 4, "teamA": "Baariq & Sylvi", "teamB": "Fira & Haykal"}, {"court": "Court 3", "matchNo": 5, "teamA": "Nopal & Eriqo", "teamB": "Andin & Putri"}, {"court": "Court 3", "matchNo": 6, "teamA": "Bimo & Laura", "teamB": "Baariq & Fira"}, {"court": "Court 3", "matchNo": 7, "teamA": "Sylvi & Nopal", "teamB": "Eriqo & Andin"}, {"court": "Court 3", "matchNo": 8, "teamA": "Haykal & Bimo", "teamB": "Putri & Baariq"}, {"court": "Court 3", "matchNo": 9, "teamA": "Laura & Fira", "teamB": "Sylvi & Haykal"}, {"court": "Court 3", "matchNo": 10, "teamA": "Nopal & Andin", "teamB": "Eriqo & Bimo"}]};
+
+    let teams = JSON.parse(JSON.stringify(baseTeams));
+    let selectedCourt = "Court 1";
+
+    function cloneBase() {
+      return JSON.parse(JSON.stringify(baseTeams));
+    }
+
+    function getWinRate(team) {
+      if (!team.played) return 0;
+      return Math.round((team.wins / team.played) * 100);
+    }
+
+    function sortTeams(list) {
+      return [...list].sort((a, b) =>
+        b.points - a.points ||
+        b.wins - a.wins ||
+        getWinRate(b) - getWinRate(a) ||
+        a.name.localeCompare(b.name)
+      );
+    }
+
+    function filteredTeams() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filter = document.getElementById("courtFilter").value;
+      return sortTeams(teams).filter(team => {
+        const matchesFilter = filter === "All Courts" || team.court === filter;
+        const haystack = `${team.name} ${team.player1} ${team.player2}`.toLowerCase();
+        const matchesQuery = !q || haystack.includes(q);
+        return matchesFilter && matchesQuery;
+      });
+    }
+
+    function renderLeaderboard() {
+      const body = document.getElementById("leaderboardBody");
+      const rows = filteredTeams();
+
+      if (!rows.length) {
+        body.innerHTML = `<tr><td colspan="9"><div class="empty">No teams match your current filter.</div></td></tr>`;
+        return;
+      }
+
+      body.innerHTML = rows.map((team, index) => `
+        <tr>
+          <td><strong>#${index + 1}</strong></td>
+          <td>
+            <div class="team-name">${team.name}</div>
+            <div class="team-players">${team.player1} • ${team.player2}</div>
+          </td>
+          <td>${team.court}</td>
+          <td><strong>${team.points}</strong></td>
+          <td>${team.wins}</td>
+          <td>${team.losses}</td>
+          <td>${team.played}</td>
+          <td>${getWinRate(team)}%</td>
+          <td>
+            <div class="action-group">
+              <button class="tiny-btn" onclick="recordWin('${team.name.replace(/'/g, "\\'")}')">+ Win</button>
+              <button class="tiny-btn ghost" onclick="recordLoss('${team.name.replace(/'/g, "\\'")}')">+ Loss</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function renderPerformers() {
+      const container = document.getElementById("performers");
+      const top3 = sortTeams(teams).slice(0, 3);
+      container.innerHTML = top3.map((team, i) => `
+        <div class="performer-card">
+          <div class="rank-pill">${["🥇 Rank 1", "🥈 Rank 2", "🥉 Rank 3"][i]}</div>
+          <div class="performer-name">${team.name}</div>
+          <div class="performer-court">${team.court}</div>
+          <div class="performer-meta">
+            <span>${team.points} pts</span>
+            <span>${team.wins} wins</span>
+            <span>${team.played} played</span>
+            <span>${getWinRate(team)}% win rate</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderTabs() {
+      const tabs = document.getElementById("courtTabs");
+      tabs.innerHTML = ["Court 1", "Court 2", "Court 3"].map(court => `
+        <button class="tab ${court === selectedCourt ? "active" : ""}" onclick="selectCourt('${court}')">${court}</button>
+      `).join("");
+    }
+
+    function renderMatches() {
+      const list = document.getElementById("matchesList");
+      const matches = matchesByCourt[selectedCourt] || [];
+      list.innerHTML = matches.map(match => `
+        <div class="match-card">
+          <div class="match-head">
+            <div class="match-no">Match ${match.matchNo}</div>
+            <div class="match-court">${match.court}</div>
+          </div>
+          <div class="versus">
+            <div class="vs-team">${match.teamA}</div>
+            <div class="vs-badge">VS</div>
+            <div class="vs-team">${match.teamB}</div>
+          </div>
+          <div class="match-actions">
+            <button class="tiny-btn" onclick="recordMatchWinner('${match.teamA.replace(/'/g, "\\'")}', '${match.teamB.replace(/'/g, "\\'")}')">${match.teamA} Win</button>
+            <button class="tiny-btn ghost" onclick="recordMatchWinner('${match.teamB.replace(/'/g, "\\'")}', '${match.teamA.replace(/'/g, "\\'")}')">${match.teamB} Win</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function selectCourt(court) {
+      selectedCourt = court;
+      renderTabs();
+      renderMatches();
+    }
+
+    function findTeam(name) {
+      return teams.find(t => t.name === name);
+    }
+
+    function recordWin(name) {
+      const team = findTeam(name);
+      if (!team) return;
+      team.points += 3;
+      team.wins += 1;
+      team.played += 1;
+      rerender();
+    }
+
+    function recordLoss(name) {
+      const team = findTeam(name);
+      if (!team) return;
+      team.losses += 1;
+      team.played += 1;
+      rerender();
+    }
+
+    function recordMatchWinner(winnerName, loserName) {
+      const winner = findTeam(winnerName);
+      const loser = findTeam(loserName);
+      if (!winner || !loser) return;
+      winner.points += 3;
+      winner.wins += 1;
+      winner.played += 1;
+      loser.losses += 1;
+      loser.played += 1;
+      rerender();
+    }
+
+    function demoScores() {
+      teams = cloneBase();
+      const scriptedResults = [
+        ["Nia & Andija", "Tiara & Muna"],
+        ["Ten & Albert", "Vincent & Ramy"],
+        ["Mas Rega & Tiara", "Andija & Vincent"],
+        ["Ami & Alaia", "Pinky & Aidan"],
+        ["Aidan & Nabiel", "Marsya & Ami"],
+        ["Mei & Pinky", "Alaia & Moreno"],
+        ["Putri & Baariq", "Laura & Sylvi"],
+        ["Bimo & Laura", "Baariq & Fira"],
+        ["Haykal & Bimo", "Putri & Baariq"],
+      ];
+      scriptedResults.forEach(([winner, loser]) => recordMatchWinner(winner, loser));
+      rerender();
+    }
+
+    function resetScores() {
+      teams = cloneBase();
+      rerender();
+    }
+
+    function rerender() {
+      renderPerformers();
+      renderLeaderboard();
+      renderTabs();
+      renderMatches();
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderLeaderboard);
+    document.getElementById("courtFilter").addEventListener("change", renderLeaderboard);
+    document.getElementById("demoBtn").addEventListener("click", demoScores);
+    document.getElementById("resetBtn").addEventListener("click", resetScores);
+
+    rerender();
+  </script>
+</body>
+</html>
